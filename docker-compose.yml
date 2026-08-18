@@ -42,6 +42,7 @@ services:
     build:
       context: .
       dockerfile: ./admin/Dockerfile
+    env_file: ./.env
     depends_on:
       - mi-backend
     ports:
@@ -51,6 +52,7 @@ services:
     build:
       context: .
       dockerfile: ./frontend/Dockerfile
+    env_file: ./.env
     depends_on:
       - mi-backend
     ports:
