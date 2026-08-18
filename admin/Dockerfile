@@ -3,7 +3,6 @@
 FROM node:lts-alpine AS build
 WORKDIR /movinin/admin
 COPY ./admin ./
-COPY .env .env
 COPY ./packages /movinin/packages
 RUN npm install --force
 RUN npm run build
