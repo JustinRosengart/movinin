@@ -1,23 +1,19 @@
-import path from 'node:path'
-import { defineConfig, loadEnv } from 'vite'
-import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import { createHtmlPlugin } from 'vite-plugin-html'
-import babelPlugin from '@rolldown/plugin-babel'
+import path from "node:path";
+import { defineConfig, loadEnv } from "vite";
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import { createHtmlPlugin } from "vite-plugin-html";
+import babelPlugin from "@rolldown/plugin-babel";
 
 // https://vitejs.dev/config/
 export default ({ mode }: { mode: string }) => {
-  process.env = { ...process.env, ...loadEnv(mode, process.cwd(), '') }
+  process.env = { ...process.env, ...loadEnv(mode, process.cwd(), "") };
 
   return defineConfig({
     plugins: [
       react(),
       babelPlugin({
-        plugins: [
-          ['@babel/plugin-transform-runtime']
-        ],
-        presets: [
-          reactCompilerPreset()
-        ],
+        plugins: [["@babel/plugin-transform-runtime"]],
+        presets: [reactCompilerPreset()],
       }),
       createHtmlPlugin({
         inject: {
@@ -31,42 +27,57 @@ export default ({ mode }: { mode: string }) => {
     resolve: {
       preserveSymlinks: true,
       alias: {
-        'react': path.resolve(__dirname, 'node_modules/react'),
-        'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
+        react: path.resolve(__dirname, "node_modules/react"),
+        "react-dom": path.resolve(__dirname, "node_modules/react-dom"),
 
-        '@': path.resolve(__dirname, './src'),
-        ':movinin-types': path.resolve(__dirname, '../packages/movinin-types'),
-        ':movinin-helper': path.resolve(__dirname, '../packages/movinin-helper'),
-        ':disable-react-devtools': path.resolve(__dirname, '../packages/disable-react-devtools'),
-        ':currency-converter': path.resolve(__dirname, '../packages/currency-converter'),
-        ':reactjs-social-login': path.resolve(__dirname, '../packages/reactjs-social-login'),
+        "@": path.resolve(__dirname, "./src"),
+        ":movinin-types": path.resolve(__dirname, "../packages/movinin-types"),
+        ":movinin-helper": path.resolve(
+          __dirname,
+          "../packages/movinin-helper",
+        ),
+        ":disable-react-devtools": path.resolve(
+          __dirname,
+          "../packages/disable-react-devtools",
+        ),
+        ":currency-converter": path.resolve(
+          __dirname,
+          "../packages/currency-converter",
+        ),
+        ":reactjs-social-login": path.resolve(
+          __dirname,
+          "../packages/reactjs-social-login",
+        ),
       },
     },
 
     server: {
-      host: '0.0.0.0',
-      port: Number.parseInt(process.env.VITE_PORT || '3004', 10),
+      host: "0.0.0.0",
+      port: Number.parseInt(process.env.VITE_PORT || "3004", 10),
       watch: {
         usePolling: true,
         interval: 500,
       },
       hmr: {
-        protocol: 'ws',
-        host: process.env.VITE_HMR_HOST || 'localhost',
-        port: Number.parseInt(process.env.VITE_HMR_PORT || '8081', 10),
-        clientPort: Number.parseInt(process.env.VITE_HMR_CLIENT_PORT || '8081', 10),
+        protocol: "ws",
+        host: process.env.VITE_HMR_HOST || "localhost",
+        port: Number.parseInt(process.env.VITE_HMR_PORT || "8081", 10),
+        clientPort: Number.parseInt(
+          process.env.VITE_HMR_CLIENT_PORT || "8081",
+          10,
+        ),
       },
     },
 
     build: {
-      outDir: 'build', // Output directory
-      target: 'esnext', // Use esnext to ensure the best performance
+      outDir: "build", // Output directory
+      target: "esnext", // Use esnext to ensure the best performance
       modulePreload: true, // Keep modulePreload enabled to ensure the best performance
       sourcemap: false, // Disable sourcemaps in production
       cssCodeSplit: true, // Enable CSS code splitting
 
       // Minification settings (Use terser for minification with aggressive settings)
-      minify: 'terser', // Can also use 'esbuild' which is faster but less optimized
+      minify: "esbuild", // Can also use 'esbuild' which is faster but less optimized
       terserOptions: {
         compress: {
           drop_console: false, // Keep console.* calls
@@ -85,8 +96,8 @@ export default ({ mode }: { mode: string }) => {
           comments: false, // Remove comments
         },
         mangle: {
-          properties: false // Don't rename properties (safer)
-        }
+          properties: false, // Don't rename properties (safer)
+        },
       },
 
       // Control chunk size
@@ -99,12 +110,12 @@ export default ({ mode }: { mode: string }) => {
           codeSplitting: {
             groups: [
               {
-                name: 'vendor',
+                name: "vendor",
                 test: /[\\/]node_modules[\\/](react|react-dom)[\\/]/,
                 priority: 10,
               },
               {
-                name: 'router',
+                name: "router",
                 test: /[\\/]node_modules[\\/]react-router(-dom)?[\\/]/,
                 priority: 20,
                 minSize: 0,
@@ -112,12 +123,12 @@ export default ({ mode }: { mode: string }) => {
             ],
           },
           // Generate chunk names
-          assetFileNames: 'assets/[name]-[hash][extname]',
-          chunkFileNames: 'chunks/[name]-[hash].js',
-          entryFileNames: 'entries/[name]-[hash].js',
+          assetFileNames: "assets/[name]-[hash][extname]",
+          chunkFileNames: "chunks/[name]-[hash].js",
+          entryFileNames: "entries/[name]-[hash].js",
         },
       },
       assetsInlineLimit: 8192, // This reduces the number of small chunk files
     },
-  })
-}
+  });
+};
